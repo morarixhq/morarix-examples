@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+psycopg[binary]
+redis
+boto3
+python-dotenv
+pytest
+httpx

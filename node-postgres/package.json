@@ -1,0 +1,16 @@
+{
+  "name": "morarix-example-node-postgres",
+  "version": "1.0.0",
+  "description": "Morarix example: a Node.js service backed by Postgres, provisioned via morarix up",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.12.0"
+  }
+}

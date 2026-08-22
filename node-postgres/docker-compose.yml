@@ -1,0 +1,26 @@
+# This is what the team already had before adopting Morarix: the app and
+# its Postgres dependency, both containerized and wired together by hand.
+#
+# It is kept here only to demonstrate `morarix import compose`, which reads
+# this file once to generate morarix.graph.json. It is not used by
+# `morarix up`/`down` — those drive their own generated compose file under
+# .morarix/, and going forward the app runs as a native local process (see
+# README.md).
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      MORARIX_DB_CONNECTION_STRING: postgres://morarix:morarix@db:5432/morarix?sslmode=disable
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: morarix
+      POSTGRES_PASSWORD: morarix
+      POSTGRES_DB: morarix
+    ports:
+      - "5432:5432"
