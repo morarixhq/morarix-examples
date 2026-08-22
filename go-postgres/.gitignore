@@ -1,0 +1,5 @@
+morarix.connections.json
+.env.morarix
+.morarix/
+go-postgres
+go-postgres.exe

@@ -1,0 +1,4 @@
+node_modules/
+morarix.connections.json
+.env.morarix
+.morarix/

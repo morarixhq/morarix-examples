@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "service": {
+    "name": "node-postgres",
+    "repo_path": ".",
+    "language": "javascript",
+    "framework": "node:http"
+  },
+  "dependencies": [
+    {
+      "id": "db",
+      "type": "postgres",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": [
+        "POSTGRES_DB",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD"
+      ],
+      "optional": false,
+      "image": "postgres",
+      "version": "16",
+      "seed_files": [
+        "seed/schema.sql",
+        "seed/seed_data.sql"
+      ]
+    }
+  ],
+  "metadata": {
+    "authored_at": "2026-07-08T04:16:24.0498159Z",
+    "morarix_version": "0.0.1-dev"
+  }
+}

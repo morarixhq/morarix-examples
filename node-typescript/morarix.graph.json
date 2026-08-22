@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "service": {
+    "name": "node-typescript",
+    "repo_path": ".",
+    "language": "typescript",
+    "framework": "express"
+  },
+  "dependencies": [
+    {
+      "id": "db",
+      "type": "postgres",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": ["MORARIX_DB_CONNECTION_STRING"],
+      "optional": false,
+      "image": "postgres",
+      "version": "16"
+    },
+    {
+      "id": "cache",
+      "type": "redis",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": ["MORARIX_CACHE_CONNECTION_STRING"],
+      "optional": false,
+      "image": "redis",
+      "version": "7"
+    },
+    {
+      "id": "assets",
+      "type": "s3",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": ["MORARIX_ASSETS_HOST", "MORARIX_ASSETS_PORT"],
+      "optional": false,
+      "resource": { "bucket_name": "widget-assets" }
+    }
+  ],
+  "metadata": {
+    "authored_at": "2026-08-05T00:00:00Z",
+    "morarix_version": "0.0.1-dev"
+  }
+}

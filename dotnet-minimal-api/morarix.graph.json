@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "service": {
+    "name": "dotnet-minimal-api",
+    "repo_path": ".",
+    "language": "csharp",
+    "framework": "aspnetcore-minimal-api"
+  },
+  "dependencies": [
+    {
+      "id": "db",
+      "type": "postgres",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": ["MORARIX_DB_HOST", "MORARIX_DB_PORT", "MORARIX_DB_DATABASE", "MORARIX_DB_USER", "MORARIX_DB_PASSWORD"],
+      "optional": false,
+      "image": "postgres",
+      "version": "16"
+    },
+    {
+      "id": "cache",
+      "type": "redis",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": ["MORARIX_CACHE_HOST", "MORARIX_CACHE_PORT"],
+      "optional": false,
+      "image": "redis",
+      "version": "7"
+    },
+    {
+      "id": "assets",
+      "type": "s3",
+      "fidelity": "real",
+      "source": "manual",
+      "required_env_vars": ["MORARIX_ASSETS_HOST", "MORARIX_ASSETS_PORT"],
+      "optional": false,
+      "resource": { "bucket_name": "widget-assets" }
+    }
+  ],
+  "metadata": {
+    "authored_at": "2026-08-05T00:00:00Z",
+    "morarix_version": "0.0.1-dev"
+  }
+}

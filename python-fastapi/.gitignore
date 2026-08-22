@@ -1,0 +1,8 @@
+morarix.connections.json
+.env.morarix
+.morarix/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
